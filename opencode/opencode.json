@@ -1,0 +1,102 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "default_agent": "build",
+  "share": "disabled",
+  "snapshots": true,
+  "formatter": true,
+  "lsp": true,
+  "warming": false,
+  "compaction": {
+    "auto": true,
+    "background": false,
+    "keep": {
+      "tokens": 15000
+    },
+    "buffer": "15%"
+  },
+  "tool_output": {
+    "max_lines": 1000,
+    "max_bytes": 40960
+  },
+  "watcher": {
+    "ignore": [
+      "**/node_modules/**",
+      "**/.venv/**",
+      "**/dist/**",
+      "**/coverage/**",
+      "**/.next/**",
+      ".obsidian/workspace*.json"
+    ]
+  },
+  "websearch": {
+    "provider": "tinyfish"
+  },
+  "permissions": [
+    {"action": "shell", "resource": "*", "effect": "ask"},
+    {"action": "shell", "resource": "git status *", "effect": "allow"},
+    {"action": "shell", "resource": "git diff *", "effect": "allow"},
+    {"action": "shell", "resource": "git log *", "effect": "allow"},
+    {"action": "shell", "resource": "git push *", "effect": "deny"},
+    {"action": "shell", "resource": "rm -rf *", "effect": "deny"},
+    {"action": "shell", "resource": "sudo *", "effect": "deny"},
+    {"action": "external_directory", "resource": "*", "effect": "ask"},
+    {"action": "read", "resource": "*.env*", "effect": "ask"},
+    {"action": "read", "resource": "*.env.example", "effect": "allow"},
+    {"action": "read", "resource": "*.pem", "effect": "ask"},
+    {"action": "read", "resource": "*.key", "effect": "ask"},
+    {"action": "edit", "resource": "*.env*", "effect": "ask"},
+    {"action": "edit", "resource": ".obsidian/*", "effect": "ask"},
+    {"action": "edit", "resource": ".opencode/*", "effect": "ask"},
+    {"action": "edit", "resource": "opencode.json", "effect": "ask"},
+    {"action": "websearch", "resource": "*", "effect": "ask"},
+    {"action": "webfetch", "resource": "*", "effect": "ask"},
+    {"action": "playwright_*", "resource": "*", "effect": "ask"},
+    {"action": "generate_image", "resource": "*", "effect": "ask"},
+    {"action": "generate_video", "resource": "*", "effect": "ask"},
+    {"action": "context7_*", "resource": "*", "effect": "ask"}
+  ],
+  "agents": {
+    "reviewer": {
+      "mode": "subagent",
+      "description": "Review code, configuration, and Git changes without editing files.",
+      "system": "Use the read-only-review skill. Inspect only the requested scope. Do not edit files or run project code. Report concrete findings and any limits on verification. Write the review in English unless the user explicitly requests another language.",
+      "permissions": [
+        {"action": "*", "resource": "*", "effect": "deny"},
+        {"action": "skill", "resource": "read-only-review", "effect": "allow"},
+        {"action": "glob", "resource": "*", "effect": "allow"},
+        {"action": "grep", "resource": "*", "effect": "allow"},
+        {"action": "read", "resource": "*", "effect": "allow"},
+        {"action": "read", "resource": "*.env*", "effect": "deny"},
+        {"action": "read", "resource": "*.pem", "effect": "deny"},
+        {"action": "read", "resource": "*.key", "effect": "deny"},
+        {"action": "shell", "resource": "git status --short", "effect": "allow"},
+        {"action": "shell", "resource": "git diff --no-ext-diff --no-textconv", "effect": "allow"},
+        {"action": "shell", "resource": "git diff --cached --no-ext-diff --no-textconv", "effect": "allow"}
+      ]
+    }
+  },
+  "plugins": [
+    "@tarquinen/opencode-dcp@3.2.2",
+    "opencode-context-indicator@2.1.2"
+  ],
+  "mcp": {
+    "servers": {
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      },
+      "playwright": {
+        "type": "local",
+        "timeout": { "startup": 60000 },
+        "command": [
+          "npx",
+          "-y",
+          "@playwright/mcp@0.0.87",
+          "--isolated",
+          "--headless"
+        ]
+      }
+    }
+  }
+}
