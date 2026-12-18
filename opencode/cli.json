@@ -1,0 +1,93 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "system",
+    "mode": "system"
+  },
+  "keybinds": {
+    "command.palette.show": "<leader>p,ctrl+shift+p",
+    "prompt.autocomplete.next": "down,ctrl+n,alt+j",
+    "prompt.autocomplete.prev": "up,ctrl+p,alt+k",
+    "dialog.select.next": "down,ctrl+n,alt+j",
+    "dialog.select.prev": "up,ctrl+p,alt+k",
+    "dialog.select.page_down": "pagedown,alt+d",
+    "dialog.select.page_up": "pageup,alt+u",
+    "dialog.select.home": "home,alt+g",
+    "dialog.select.end": "end,alt+shift+g",
+    "prompt.history.next": "down,ctrl+n",
+    "prompt.history.previous": "up,ctrl+p",
+    "input.move.left": "left,alt+h",
+    "input.move.right": "right,alt+l",
+    "input.move.up": "up,alt+k",
+    "input.move.down": "down,alt+j",
+    "input.word.forward": "alt+w,ctrl+right",
+    "input.word.backward": "alt+b,ctrl+left",
+    "input.delete.word.forward": "alt+delete,ctrl+delete",
+    "input.delete.word.backward": "ctrl+w,ctrl+backspace,alt+backspace",
+    "input.delete.to.line.start": "ctrl+u",
+    "input.newline": "shift+return,ctrl+return,alt+return,ctrl+j",
+    "session.half.page.up": "ctrl+alt+u,alt+u",
+    "session.half.page.down": "ctrl+alt+d,alt+d",
+    "session.page.up": "pageup,ctrl+alt+b",
+    "session.page.down": "pagedown,ctrl+alt+f",
+    "session.line.up": "ctrl+alt+y,alt+shift+k",
+    "session.line.down": "ctrl+alt+e,alt+shift+j",
+    "session.first": "home,alt+g,ctrl+g",
+    "session.last": "end,alt+shift+g,ctrl+alt+g",
+    "session.message.previous": "alt+[",
+    "session.message.next": "alt+]",
+    "composer.subagent.up": "up,k,ctrl+p",
+    "composer.subagent.down": "down,j,ctrl+n",
+    "composer.shell.up": "up,k,ctrl+p",
+    "composer.shell.down": "down,j,ctrl+n",
+    "composer.terminal.up": "up,k,ctrl+p",
+    "composer.terminal.down": "down,j,ctrl+n",
+    "diff.up": "k,up,ctrl+p",
+    "diff.down": "j,down,ctrl+n",
+    "pane.focus.left": "<leader>left,alt+shift+h",
+    "pane.focus.right": "<leader>right,alt+shift+l"
+  },
+  "animations": true,
+  "session": {
+    "sidebar": "auto",
+    "scrollbar": false,
+    "submit_scroll": "keep",
+    "thinking": "show",
+    "markdown": "rendered",
+    "grouping": "auto",
+    "verbosity": "high",
+    "image_preview": true,
+    "permissions": "prompt"
+  },
+  "tabs": {
+    "mode": "off",
+    "scope": "cwd",
+    "layout": "horizontal",
+    "indicators": "status"
+  },
+  "diffs": {
+    "view": "split",
+    "wrap": "word",
+    "tree": true,
+    "single": true
+  },
+  "scroll": {
+    "speed": 3.5,
+    "acceleration": true
+  },
+  "prompt": {
+    "image_preview": true
+  },
+  "attention": {
+    "notifications": true,
+    "sound": true,
+    "volume": 0.5
+  },
+  "terminal": {
+    "copy": "select",
+    "title": true
+  },
+  "debug": {
+    "devtools": true
+  }
+}
