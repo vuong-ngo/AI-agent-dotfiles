@@ -10,6 +10,17 @@
 ## Skill usage
 
 - Load a skill directly with `@skill-id`; do not rely on slash commands.
-- Advertised skills: `docs-research`, `economical-work`, `grill-me`, `implementation-plan`, `match-patterns`, `read-only-review`, `systematic-debugging`, `test-workflow`.
+- Advertised skills:
+  - Research and planning: `docs-research`, `economical-work`, `grill-me`, `implementation-plan`, `match-patterns`, `read-only-review`.
+  - Debugging and delivery: `systematic-debugging`, `test-workflow`, `common-dev-issues`, `refactoring`, `secure-coding`, `performance-profiling`.
+  - Design and modeling: `software-design`, `api-design`, `database-design`, `uml-modeling`, `ui-design`, `data-visualization`, `algorithms`.
 - Hidden but loadable skills: `browser-check`, `obsidian-notes`.
 - Prefer the project's real commands for verification; do not assume this dotfiles repo's commands apply elsewhere.
+- Route application logic bugs to `systematic-debugging`; use `common-dev-issues` for environment, dependency, build-tooling, port, container, and Git recovery problems.
+
+## Skill maintenance
+
+- Source of truth: `opencode/skills/`; authoring rules are in `opencode/SKILL_AUTHORING.md`.
+- Validate: `python3 opencode/scripts/validate_skills.py`.
+- Sync to OpenCode and Antigravity: `python3 opencode/scripts/sync_skills.py --dry-run`, then without `--dry-run`. Hidden OpenCode-only skills and `grill-me` (Antigravity built-in duplicate) are excluded from the Antigravity destination.
+- After adding or removing a skill, update the catalog above and both sync targets.
